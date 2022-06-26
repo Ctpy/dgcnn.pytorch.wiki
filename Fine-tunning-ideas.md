@@ -1,0 +1,1 @@
+* Changing k neighbors calcuation (instead of using exactly k, maybe we have a kernel over neighbors)
