@@ -32,6 +32,8 @@ def load_scannet(num_points = 1024, DATA_DIR='../'):
 # How to sample data
 * [Pointnet2](https://github.com/daveredrum/Pointnet2.ScanNet) [Paper](https://arxiv.org/pdf/1706.02413.pdf)
 ![image](https://user-images.githubusercontent.com/16446616/177017143-2909c1b6-0bf9-4cbf-91ee-348e2e2c8891.png)
+* [pointconv](https://github.com/DylanWusee/pointconv)
+[Sampling Implementation](https://github.com/DylanWusee/pointconv/blob/master/scannet/scannet_dataset_sw_rgb.py#L60)
 
 
 # etc...
