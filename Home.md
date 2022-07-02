@@ -2,6 +2,30 @@ Welcome to the dgcnn.pytorch wiki!
 
 
 # How to load data
+#### Example of loading to DGCNN partseg.py
+```Python
+def load_scannet(num_points = 1024, DATA_DIR='../'):
+    files = glob.glob(os.path.join(DATA_DIR, 'scannet/scans/*/', 'scene*_*_vh_clean_2.labels.ply'))
+    all_data = []
+    all_label = []
+    all_seg = []
+    for file in files:
+        scene_xyzlabel = PlyData.read(file)
+        scene_vertex = scene_xyzlabel['vertex']
+        nps = scene_xyzlabel['vertex']['x'].shape[0]
+        ids = np.random.choice(nps, num_points)
+        data = np.asarray(np.asarray([np.asarray(scene_vertex['x'])[ids], np.asarray(scene_vertex['y'])[ids], np.asarray(scene_vertex['z'])[ids]])).T
+        data = data.astype('float32')
+        label = [0]
+        seg = scene_xyzlabel['vertex']['label'][ids].astype('int64')
+        all_data.append([data])
+        all_label.append([label])
+        all_seg.append([seg])
+    all_data = np.concatenate(all_data, axis=0)
+    all_label = np.concatenate(all_label, axis=0)
+    all_seg = np.concatenate(all_seg, axis=0)
+    return all_data, all_label, all_seg
+```
 
 # How to train
 
