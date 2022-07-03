@@ -35,7 +35,5 @@ def load_scannet(num_points = 1024, DATA_DIR='../'):
 * [pointconv](https://github.com/DylanWusee/pointconv)
 [Sampling Implementation](https://github.com/DylanWusee/pointconv/blob/master/scannet/scannet_dataset_sw_rgb.py#L60)
 
-* [pointnet++] 
-[Subvolume](https://github.com/DylanWusee/pointconv/blob/master/scannet/scannet_dataset_sw_rgb.py#L69)
 
 # etc...
